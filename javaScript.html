@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alert & Confirm Example</title>
+  </head>
+  <body onload="startTime()">
+    <button onclick="showAlert()">Show Alert box</button>
+    <button onclick="showConfirm()">Show Confirm box</button>
+    <button onclick="showPrompt()">Days of Week</button>
+    <div id="output"></div>
+    <p id="displayClock"></p>
+
+    <script>
+      function showAlert() {
+        alert("This is an alert box!");
+      }
+
+      function showConfirm() {
+        var result = confirm("Press a button");
+        if (result === true) {
+          document.getElementById("output").innerText = "You pressed OK!";
+        } else {
+          document.getElementById("output").innerText = "You pressed Cancel!";
+        }
+      }
+
+      function showPrompt() {
+        var name = prompt("Enter a number 1-7", "Holiday");
+        let day;
+        switch (name) {
+          case "1":
+            day = "Sunday";
+            break;
+          case "2":
+            day = "Monday";
+            break;
+          case "3":
+            day = "Tuesday";
+            break;
+          case "4":
+            day = "Wednesday";
+            break;
+          case "5":
+            day = "Thursday";
+            break;
+          case "6":
+            day = "Friday";
+            break;
+          case "7":
+            day = "Saturday";
+            break;
+          default:
+            document.getElementById("output").innerText =
+              "Holiday!! Enter number from 1 to 7.";
+            return;
+        }
+        document.getElementById("output").innerText = name + " = " + day;
+      }
+
+      let myDate = new Date();
+      myDate.setFullYear(2010, 0, 14);
+      let today = new Date();
+      if (myDate > today) {
+        alert("Today is before January 14, 2010");
+      } else {
+        alert("Today is after January 14, 2010");
+      }
+
+      function startTime() {
+        let today = new Date();
+        let h = today.getHours();
+        let m = today.getMinutes();
+        let s = today.getSeconds();
+        document.getElementById("displayClock").innerHTML =
+          h + ":" + m + ":" + s;
+        setTimeout(startTime, 1000);
+      }
+    </script>
+  </body>
+</html>

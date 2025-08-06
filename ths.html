@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function person(firstname, lastname, age, eyecolor){
+            this.firstname = firstname;
+            this.lastname = lastname;
+            this.age = age;
+            this. eyecolor = eyecolor;
+            this.newlastname = newlastname;
+        }
+        function newlastname(new_lastname){
+            this.lastname = new_lastname;
+        }
+        var myFather = new person("Ramesh", "Joshi", 50, "black");
+        var myMother = new person("Ansu", "Joshi", 48, "blue");
+
+        document.write("Initial information: <br>");
+        document.write("Father's name: " + myFather.firstname + " " + myFather.lastname+ "<br>");
+         document.write("Mother's name: " + myMother.firstname + " " + myMother.lastname+ "<br>");
+         myFather.newlastname("Shrestha");
+         myMother.newlastname("Shakya");
+
+         document.write("<br><br>Updated information after changing last names:<br>");
+         document.write("Father's name: " + myFather.firstname + " " + myFather.lastname+"<br>");
+         document.write("Mother's name: " + myMother.firstname + " " + myMother.lastname+"<br>");
+         </script>
+</body>
+</html>
